@@ -1,168 +1,206 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title> Omar El-Sabrout </title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Omar El-Sabrout</title>
 	<style>
-		#footer {
-			position: absolute;
-			bottom: 0;
-			width: 100%;
-			height: 60px; /* Height of the footer */
-			background: #dbb293;
+		/* ===== Unified Card Color & Transparency Controls ===== */
+		:root {
+			--card-alpha: 0.28;            /* Single control for card background transparency (0 = invisible, 1 = solid) */
+			--card-saturation: 70%;        /* Soft color richness */
+			--card-lightness: 82%;         /* Light tone that blends over #f0caad */
+			--card-border: rgba(51, 51, 51, 0.1);
+			--card-hover-bg: rgba(0, 0, 0, 0.07);
+			--card-blur: 1px;
 		}
-		#fixed {
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			background-color: #f0caad;
+			color: #333333;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+			margin: 0;
+			min-height: 100vh;
+			position: relative;
+			overflow-x: hidden;
+		}
+
+		/* ===== Full-Viewport Background ASCII Art ===== */
+		.ascii-bg {
 			position: fixed;
-			right: 50px;
+			top: 47%;
+			left: 63%;
+			transform: translate(-50%, -50%);
+			z-index: 0;
+			pointer-events: none;
+			display: flex;
+			justify-content: center;
+			align-items: center;
 		}
 
-		/* Centered header & link block */
-		.center-header-block {
-		  text-align: center;
-		  margin: 30px auto 40px;
-		}
-		
-		/* Centered header & link block */
-		.center-header-block {
-		  text-align: center;
-		  margin: 30px auto 40px;
-		}
-		
-		/* Reset .presslink so it doesn't override centering */
-		.center-header-block .presslink {
-		  display: inline-block;     /* allows centering + padding */
-		  text-decoration: none;
-		  color: #333333;            /* clean charcoal */
-		  font-size: 20px;
-		  margin: 8px 0;
-		  padding: 6px 10px;
-		  border-radius: 6px;
-		  transition: 0.25s ease;
-		}
-		
-		/* subtle hover */
-		.center-header-block .presslink:hover {
-		  background-color: rgba(0,0,0,0.07);
+		.ascii-art {
+			font-family: "Courier New", Courier, monospace;
+			font-size: 13px;
+			line-height: 1.15;
+			margin: 0;
+			white-space: pre;
+			color: rgba(92, 105, 219, 0.9);
 		}
 
-
-		/* --- slideshow styles start here --- */
-		/* ===== Slideshow Container ===== */
-		.slideshow-container {
-		  max-width: 800px;
-		  position: relative;
-		  margin: 40px auto;
-		  overflow: hidden;
-		}
-		
-		/* ===== Slides ===== */
-		.slide img {
-		  width: auto;
-		  height: auto;
-		  max-width: 100%;        /* never exceed container width */
-		  max-height: 80vh;       /* never exceed viewport height */
-		  object-fit: contain;
-		  display: block;
-		  margin: 0 auto;
-		  border-radius: 12px;
-		}
-		
-		/* ===== Navigation Arrows ===== */
-		/* ===== Navigation Arrows Positioned Relative to Image ===== */
-		.prev, .next {
-		  cursor: pointer;
-		  position: absolute;
-		  top: 50%;
-		  padding: 12px;
-		  color: white;
-		  font-weight: bold;
-		  font-size: 24px;
-		  transition: 0.3s ease;
-		  user-select: none;
-		  background-color: transparent;
-		  border-radius: 50%;
-		  transform: translateY(-50%);
-		}
-		
-		/* Dynamically align arrows relative to visible image */
-		.slideshow-container .prev {
-		  left: 0%;              /* center left-right of container first */
-		  transform: translate(100%, -50%); /* shift left by 100% of arrow width */
-		  /* margin-left: -calc((100% - var(--img-width, 800px))/2); /* align with image edge */
-		}
-		
-		.slideshow-container .next {
-		  right: 0%;             /* center left-right of container first */
-		  transform: translate(-100%, -50%); /* shift right by 100% of arrow width */
-		  /* margin-right: -calc((100% - var(--img-width, 800px))/2); /* align with image edge */
-		}
-		
-		.prev:hover, .next:hover {
-		  background-color: rgba(0,0,0,0.2);
-		}
-		
-		/* ===== Dots ===== */
-		.dot {
-		  cursor: pointer;
-		  height: 12px;
-		  width: 12px;
-		  margin: 0 3px;
-		  background-color: #bbb;
-		  border-radius: 50%;
-		  display: inline-block;
-		  transition: background-color 0.3s;
-		}
-		
-		.active, .dot:hover {
-		  background-color: #717171;
-		}
-		
-		/* ===== Fade Animation ===== */
-		.fade {
-		  animation: fadeEffect 1s;
-		}
-		
-		@keyframes fadeEffect {
-		  from {opacity: 0.4}
-		  to {opacity: 1}
+		/* ===== Freeform Open Canvas ===== */
+		.loose-canvas {
+			position: relative;
+			z-index: 1;
+			width: 100%;
+			min-height: 100vh;
 		}
 
+		/* ===== Compact, Airy Floating Cards ===== */
+		.module-card {
+			--card-hue: 25; /* Fallback hue before script runs */
+			position: absolute;
+			background-color: hsla(var(--card-hue), var(--card-saturation), var(--card-lightness), var(--card-alpha));
+			border: 1px solid var(--card-border);
+			border-radius: 12px;
+			padding: 20px 24px;
+			backdrop-filter: blur(var(--card-blur));
+		}
+
+		/* 1. Header: Center Top Third */
+		.module-header {
+			top: 7vh;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 270px;
+			text-align: center;
+		}
+
+		/* 2. Quote: Left Middle Third */
+		.module-quote {
+			top: 50%;
+			left: 12vw;
+			transform: translateY(-50%);
+			width: 310px;
+			font-size: 13.5px;
+			line-height: 1.55;
+		}
+
+		/* 3. Contact: Right Bottom Third */
+		.module-contact {
+			bottom: 8vh;
+			right: 10vw;
+			width: 270px;
+			text-align: center;
+		}
+
+		/* ===== Typography & Compact Links ===== */
+		h1 {
+			margin: 0 0 12px 0;
+			font-size: 22px;
+			font-weight: 600;
+		}
+
+		h2 {
+			margin: 0 0 10px 0;
+			font-size: 17px;
+			font-weight: 600;
+		}
+
+		.presslink {
+			display: inline-block;
+			text-decoration: none;
+			color: #333333;
+			font-size: 16px;
+			margin: 3px 0;
+			padding: 4px 10px;
+			border-radius: 6px;
+			transition: 0.25s ease;
+		}
+
+		.presslink:hover {
+			background-color: var(--card-hover-bg);
+		}
+
+		.contact-item {
+			display: block;
+			font-size: 14px;
+			margin: 6px 0;
+			color: #333333;
+			text-decoration: none;
+		}
+
+		.contact-item:hover {
+			text-decoration: underline;
+		}
+
+		/* ===== Quote Styling ===== */
+		blockquote {
+			margin: 0;
+			padding: 0;
+		}
+
+		blockquote p {
+			margin: 0 0 10px 0;
+		}
+
+		blockquote p:last-child {
+			margin-bottom: 0;
+		}
+
+		.quote-question {
+			font-style: italic;
+			color: #4a3f37;
+		}
+
+		/* ===== Responsive Fallback for Small Screens ===== */
+		@media (max-width: 850px) {
+			.loose-canvas {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 44px;
+				padding: 48px 20px;
+			}
+			.module-card {
+				position: static;
+				transform: none;
+				width: 100%;
+				max-width: 340px;
+			}
+			.ascii-art {
+				font-size: 9px;
+			}
+		}
 	</style>
 
 	<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1395280342379587');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1395280342379587&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
- 
+	<script>
+	!function(f,b,e,v,n,t,s)
+	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+	n.queue=[];t=b.createElement(e);t.async=!0;
+	t.src=v;s=b.getElementsByTagName(e)[0];
+	s.parentNode.insertBefore(t,s)}(window, document,'script',
+	'https://connect.facebook.net/en_US/fbevents.js');
+	fbq('init', '1395280342379587');
+	fbq('track', 'PageView');
+	</script>
+	<noscript><img height="1" width="1" style="display:none"
+	src="https://www.facebook.com/tr?id=1395280342379587&ev=PageView&noscript=1"
+	/></noscript>
+	<!-- End Meta Pixel Code -->
 </head>
 
-<body style="background-color:#f0caad;">
-    <div class="center-header-block">
-        <h1> Omar El-Sabrout </h1>
-        
-        <a href="studio.html" class="presslink"> Studio </a>
-        <br>
-        <a href="tattoo.html" class="presslink"> Tattoo </a>
-        <br>
-        <br>
-        <a href="Portfolio%2025.pdf" class="presslink" target="_blank"> Portfolio (PDF) </a>
-    </div>
+<body>
 
-	<!-- 🎨 ASCII Art Section  -->
-	<div id="fixed" style="right:100px; font-size: 8px;">
-		<pre>
+	<!-- Fixed Background ASCII Art -->
+	<div class="ascii-bg" aria-hidden="true">
+		<pre class="ascii-art">
              												     .
 												     ..
 					 .							    ccc.
@@ -220,16 +258,51 @@ src="https://www.facebook.com/tr?id=1395280342379587&ev=PageView&noscript=1"
 										     .\\\
 										     .\\\
 										      .\\\  
-</pre>
-	 
-    <div class="indxMacpaint" id="phIndxMacpaint" style="margin-top: 50px; text-align: center;">
-        <h2 style="font-size: 22px;"> Contact Me</h2>
-        <a href="https://instagram.com/el_sabrout/" class="presslink" target="_blank" style="font-size: 20px"> [ig]</a>
-        <br>
-        <a style="font-size: 17px"> [email me] ohelsabrout@gmail.com </a>
-        <br>
-        <a style="font-size: 17px"> [text me] +1 (619) 632 7200 </a>
-    </div>
-</body>
+		</pre>
+	</div>
 
+	<!-- Loose, Open Foreground Canvas -->
+	<main class="loose-canvas">
+		
+		<!-- Top-Center Third: Header & Navigation -->
+		<section class="module-card module-header">
+			<h1>Omar El-Sabrout</h1>
+			<nav>
+				<a href="studio.html" class="presslink">Studio</a><br>
+				<a href="tattoo.html" class="presslink">Tattoo</a><br>
+				<a href="Portfolio%2025.pdf" class="presslink" target="_blank">Portfolio (PDF)</a>
+			</nav>
+		</section>
+
+		<!-- Left-Middle Third: Quote -->
+		<section class="module-card module-quote">
+			<blockquote>
+				<p class="quote-question">
+					“Your work is often built upon a system of variation. But it is never very obvious whether this system follows as a precise rule. Do the existing possibilities stand for all the other unrealized ones?”
+				</p>
+				<p>
+					“I just do the possibilities which are the most interesting. I don’t want to realize a comprehensive sequence of all the possible solutions. Because usually just some of them are good. Usually I can think of many more possibilities than I can afford to build.” - Donald Judd
+				</p>
+			</blockquote>
+		</section>
+
+		<!-- Right-Bottom Third: Contact -->
+		<section class="module-card module-contact">
+			<h2>Contact Me</h2>
+			<a href="https://instagram.com/el_sabrout/" class="presslink" target="_blank">[ig]</a>
+			<a href="mailto:ohelsabrout@gmail.com" class="contact-item">[email me] ohelsabrout@gmail.com</a>
+			<a href="tel:+16196327200" class="contact-item">[text me] +1 (619) 632 7200</a>
+		</section>
+
+	</main>
+
+	<!-- Randomize Each Card's Hue While Keeping Unified Transparency -->
+	<script>
+		document.querySelectorAll('.module-card').forEach((card) => {
+			const randomHue = Math.floor(Math.random() * 360);
+			card.style.setProperty('--card-hue', randomHue);
+		});
+	</script>
+
+</body>
 </html>
