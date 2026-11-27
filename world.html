@@ -7,12 +7,11 @@
 	<style>
 		/* ===== Unified Card Color & Transparency Controls ===== */
 		:root {
-			--card-alpha: 0.28;            /* Single control for card background transparency (0 = invisible, 1 = solid) */
-			--card-saturation: 70%;        /* Soft color richness */
-			--card-lightness: 82%;         /* Light tone that blends over #f0caad */
-			--card-border: rgba(51, 51, 51, 0.1);
-			--card-hover-bg: rgba(0, 0, 0, 0.07);
-			--card-blur: 1px;
+			--card-alpha: 0.45;            /* Single control for card background transparency (0 = invisible, 1 = solid) */
+			--card-saturation: 10%;        /* Soft color richness */
+			--card-lightness: 75%;         /* Light tone that blends over #f0caad */
+			--card-hover-bg: rgba(0, 0, 0, 0.1);
+			--card-blur: .85px;
 		}
 
 		* {
@@ -65,7 +64,6 @@
 			position: absolute;
 			background-color: hsla(var(--card-hue), var(--card-saturation), var(--card-lightness), var(--card-alpha));
 			border: 1px solid var(--card-border);
-			border-radius: 12px;
 			padding: 20px 24px;
 			backdrop-filter: blur(var(--card-blur));
 		}
@@ -92,7 +90,7 @@
 		/* 3. Contact: Right Bottom Third */
 		.module-contact {
 			bottom: 8vh;
-			right: 10vw;
+			right: 14vw;
 			width: 270px;
 			text-align: center;
 		}
