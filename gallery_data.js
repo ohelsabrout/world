@@ -17,6 +17,13 @@ const studioImages = [
   "images/studio/Photo 21.jpg",
   "images/studio/Photo 22.jpg",
   "images/studio/Photo 23.JPG",
+  "images/studio/Photo 24.jpg",
+  "images/studio/Photo 25.jpg",
+  "images/studio/Photo 26.JPG",
+  "images/studio/Photo 27.JPG",
+  "images/studio/Photo 28.JPG",
+  "images/studio/Photo 29.JPG",
+  "images/studio/Photo 3.jpg",
   "images/studio/Photo 4.jpg",
   "images/studio/Photo 5.jpg",
   "images/studio/Photo 6.jpg",
@@ -54,5 +61,7 @@ const tattooImages = [
   "images/tattoo/IMG_4315.JPG",
   "images/tattoo/IMG_4326.JPG",
   "images/tattoo/IMG_4345.JPG",
+  "images/tattoo/IMG_4359.JPG",
+  "images/tattoo/IMG_4361.JPG",
 ];
 
